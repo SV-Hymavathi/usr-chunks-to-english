@@ -1,0 +1,35 @@
+Test set: 304 units
+
+System                                    chrF++   BLEU
+Rule-only (chunks without brackets)         47.6   14.2
+Zero-shot model                             39.7    5.9
+Fine-tuned model                            66.3   46.5
+
+chrF++ by domain (fine-tuned):
+  geography   72.4
+  health      69.0
+  tourism     60.4
+
+Fine-tuned minus rule-only: +18.7 chrF++, 95% CI [+16.7, +20.7]
+
+Five examples:
+  CHUNKS: [kashi]_SUBJ [on main railway line going from mugala saraya amrtasara and deharaduna] [from mugala saraya steshana] [in 7 miles] [is]_ACTIVE
+  OUTPUT: Kashi is 7 miles from Mughalsa Station on the main railway line going from Mughalsa Station to Deharuna.
+  REF   : Kashi is 7 miles from Mughalsarai station on the main railway line from Mughalsarai to Amritsar and Dehradun, 
+
+  CHUNKS: [and] [banarasa chavani steshana from it]_SUBJ [4 miles ahead] [is]_ACTIVE
+  OUTPUT: And Banaras City station from it is 4 miles ahead.
+  REF   : and Banaras Cantonment station is 4 miles beyond it. 
+
+  CHUNKS: [station]_SUBJ [on main line going from mugala saraya of uttara relave to amrtasara] [is]_ACTIVE
+  OUTPUT: Station is on the main line going from Muzala station of the Northern Railway to Amrtasar.
+  REF   : The station is on the main line of the Northern Railway from Mughalsarai to Amritsar. 
+
+  CHUNKS: [pitamaha brahma ji]_SUBJ [in ancient times] [in kanci] [for visit of mother goddess] [difficult penance] [had performed]_ACTIVE
+  OUTPUT: In ancient times the Pitamah Brahma had performed difficult penance at Kanci to visit the mother goddess.
+  REF   : In ancient times grandfather Brahma ji had performed severe penance in Kanchi to see Mother Bhagavati. 
+
+  CHUNKS: [cengalapata steshana]_SUBJ [on main line going from cennai steshana of dakshina relave to dhanushkoti] [at distance of 35 miles from cennai] [is]_ACTIVE
+  OUTPUT: Chengalpattu station is 35 miles from Chengalpattu station on the main line going from Chennai station of Dakshina to Dhanushkot.
+  REF   : Chengalpattu station is 35 miles from Chennai on the main line of the Southern Railway from Chennai station to Dhanushkodi. 
+
